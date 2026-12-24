@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Definitive Catholic Theology Quiz — Modern Scholastic Profile</title>
+    <title>Definitive Catholic Theology Quiz — V13</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
@@ -97,7 +97,7 @@
         .divider::before, .divider::after { content: ''; height: 1px; flex: 1; background: var(--border); }
         .divider span { color: var(--verd-dim); font-size: 1.2rem; }
         .hidden { display: none !important; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } } 93% { opacity: 0.8; } 94% { opacity: 1; } 97% { opacity: 0.9; } 98% { opacity: 1; } }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
         @keyframes slideIn { from { opacity: 0; transform: translateX(12px); } to { opacity: 1; transform: translateX(0); } }
         @keyframes portraitReveal { from { opacity: 0; filter: blur(4px); } to { opacity: 1; filter: blur(0); } }
         @keyframes glowPulse { 0%, 100% { filter: drop-shadow(0 0 10px rgba(57,255,20,0.4)); } 50% { filter: drop-shadow(0 0 25px rgba(57,255,20,0.7)); } }
@@ -743,6 +743,47 @@ header .divider { display:none; }
     header{padding:.9rem 0}.subtitle{display:none}.hero-copy h2{font-size:2.55rem}.hero-copy p{font-size:1.12rem}.sample-result-card{padding:1.15rem}.discover-grid{grid-template-columns:1fr}.depth-cards{grid-template-columns:1fr}.length-card{min-height:130px}.mode-toggle{flex-direction:column}.question-card{padding-top:1.3rem}.question-text{font-size:1.7rem}.option{padding:.9rem}.navigation{position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg) 22%);padding-top:1.4rem}.sample-axis{grid-template-columns:72px 1fr 82px}.results-screen{padding-top:1.5rem}.top-match-name{font-size:2rem}
 }
 
+/* V13 — quieter reading layout, practical progress controls, and keyboard focus. */
+.v13-edition{display:inline-block;flex:none;font-size:.65rem;font-weight:700;color:var(--verd);border:1px solid var(--border-strong);padding:.16rem .4rem;border-radius:5px;margin-left:.4rem}
+.hero-grid{min-height:410px;gap:3rem}.hero-copy h2{max-width:700px}.discover-grid{margin-bottom:3rem}
+.v13-quiz-tools{display:flex;align-items:center;justify-content:space-between;gap:.5rem;font:600 .76rem Inter,sans-serif;color:var(--text-mid);flex-wrap:wrap}
+.v13-quiz-tools>div{display:flex;flex-wrap:wrap;gap:.3rem}.v13-text-btn{font:600 .75rem Inter,sans-serif;padding:.55rem .65rem;border:1px solid var(--border);border-radius:8px;color:var(--text-mid);background:#fff;cursor:pointer}
+.v13-text-btn:disabled{opacity:.6;cursor:default}.v13-text-btn[aria-pressed="true"]{color:var(--verd);border-color:var(--verd);background:var(--verd-faint)}
+.v13-navigator{border:1px solid var(--border);background:#fff;border-radius:12px;margin:.75rem 0 .25rem;overflow:hidden}
+.v13-navigator summary{padding:.75rem .9rem;font-weight:600;font-size:.79rem;cursor:pointer;display:flex;justify-content:space-between;gap:.5rem}
+#navigator-summary{font-size:.7rem;color:var(--text-dim);font-weight:400}
+#quiz-navigator[open] .category-nav{display:flex!important;background:transparent;padding:.6rem .75rem;gap:.35rem}
+#quiz-navigator[open] .question-nav{display:flex!important;flex-wrap:wrap;justify-content:flex-start;padding:.75rem;gap:.3rem}
+#quiz-navigator .q-dot{position:relative;display:inline-flex;align-items:center;justify-content:center;min-width:32px;height:32px;border:1px solid var(--border-strong);background:#fff;color:var(--text-mid);font:600 .68rem Inter,sans-serif;cursor:pointer;border-radius:6px}
+#quiz-navigator .q-dot.answered{background:var(--verd-faint);color:var(--verd)}
+#quiz-navigator .q-dot.unsure{border-style:dashed;background:#f0ece6}
+#quiz-navigator .q-dot.current{outline:2px solid var(--verd);outline-offset:1px}
+#quiz-navigator .q-dot.flagged:after{content:"";position:absolute;top:3px;right:3px;width:5px;height:5px;border-radius:50%;background:var(--verd)}
+.v13-nav-key{padding:0 .8rem .75rem;font-size:.68rem;color:var(--text-dim)}
+.option,.length-option,.mode-option{position:relative}.option input,.length-option input,.mode-option input{display:block!important;position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.option:focus-within,.length-option:focus-within .length-card,.mode-option:focus-within .mode-card{outline:2px solid var(--verd);outline-offset:3px}
+button:focus-visible,summary:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--verd);outline-offset:3px}
+.question-text:focus{outline:none}.question-card{animation:none}.panel-toggle:disabled{opacity:.6;cursor:not-allowed}
+#top-match-container:has(> .portrait-container),#top-match-container:has(> .v11-portrait-wrap){display:grid;grid-template-columns:minmax(155px,210px) minmax(0,1fr);gap:1rem;align-items:center}
+#top-match-container:has(> .portrait-container) .top-match,#top-match-container:has(> .v11-portrait-wrap) .top-match{text-align:left;margin-bottom:0}
+#top-match-container .top-match-summary{margin-left:0;margin-right:0;max-width:none}
+#top-match-container>.v11-credits,#top-match-container>div:not(.top-match):not(.portrait-container):not(.v11-portrait-wrap){grid-column:1/-1}
+#top-match-container .portrait-frame{max-width:100%;box-shadow:0 6px 20px rgba(42,34,28,.12)}
+.v13-coverage{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem;padding:1rem;border:1px solid var(--border);background:#fff;border-radius:14px;margin:1rem 0}
+.v13-coverage>div{padding:.35rem .45rem;min-width:0}.v13-coverage span{display:block;font-size:.7rem;color:var(--text-dim)}.v13-coverage strong{display:block;font-size:1.4rem;color:var(--verd);font-variant-numeric:tabular-nums}
+.v13-coverage p{grid-column:1/-1;border-top:1px solid var(--border);padding-top:.75rem;font-size:.78rem;color:var(--text-mid)}
+.v13-notice{margin:1rem 0 0;padding:.75rem .95rem;border-left:3px solid var(--verd);background:var(--verd-faint);color:var(--text-mid);font-size:.82rem;text-align:left}
+.family-grid,.ecclesial-grid,.cat-breakdown{grid-template-columns:repeat(auto-fill,minmax(min(100%,285px),1fr))}
+.results-explore,.explore-sections,.result-card,.rank-info,.family-name,.reading-item,.review-answer,.compare-q{min-width:0;overflow-wrap:anywhere}
+.result-card img,.result-card svg:not(.timeline-svg){max-width:100%}.timeline-container{max-width:100%}
+.approach-mobile-legend{display:none}
+.v13-axis-count{color:var(--text-dim);font-size:.69rem;font-weight:400}.v13-axis-empty .axis-position{color:var(--text-dim)}.v13-flag{color:var(--verd);font-size:.7rem}
+#challenge-link-container input{display:block;width:100%;min-width:0;font:400 .82rem Inter,sans-serif;padding:.65rem;margin:.6rem 0;border:1px solid var(--border);border-radius:8px;color:var(--text);background:#fff}
+#challenge-link-container p{font-size:.8rem;color:var(--text-mid);margin-top:.75rem}
+@media(max-width:800px){.hero-grid{min-height:auto;gap:2rem}.v13-coverage strong{font-size:1.15rem}}
+@media(max-width:520px){.explore-sections{padding:0 .65rem .75rem}.result-card{padding:1rem}.family-grid,.ecclesial-grid,.cat-breakdown{grid-template-columns:minmax(0,1fr)}.school-rank{gap:.4rem}.rank-num{width:1.25rem;flex:none}.rank-score{font-size:.72rem}.school-rank .v11-avatar{width:28px;height:28px;flex-basis:28px}.approach-school-marker{display:none}.approach-track{margin-top:1rem}.approach-mobile-legend{display:block;margin-top:.55rem;color:var(--text-dim);font-size:.68rem;line-height:1.5}.approach-endpoints{gap:.6rem}.approach-endpoints span{max-width:50%;overflow-wrap:anywhere}.approach-endpoints span:last-child{text-align:right}#top-match-container:has(> .portrait-container),#top-match-container:has(> .v11-portrait-wrap){grid-template-columns:1fr;gap:.4rem}#top-match-container .top-match{text-align:center}#top-match-container .top-match-summary{margin-left:auto;margin-right:auto}.v13-quiz-tools{align-items:flex-start}.depth-cards{grid-template-columns:1fr 1fr}.length-card{min-height:135px;padding:.85rem}.length-number{font-size:1.6rem}.depth-name{font-size:1.1rem}.recommended-badge{font-size:.55rem;right:5px}.v13-coverage{gap:.2rem;padding:.7rem}.v13-coverage>div{padding:.2rem}.v13-coverage span{font-size:.66rem}.navigation{z-index:2}.axis-header{gap:.5rem;flex-wrap:wrap}}
+@media(max-width:360px){.depth-cards{grid-template-columns:1fr}.v13-coverage{grid-template-columns:1fr}.v13-coverage p{grid-column:1}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}
 </style>
     <script src="portraits.js" defer></script>
 </head>
@@ -765,7 +806,7 @@ header .divider { display:none; }
                     <img id="header-img" src="GOURGEOUS%20LOGO.png" alt="The Definitive Catholic Theology Quiz" class="header-image" onerror="this.style.display='none'">
                 </div>
                 <h1>The Definitive Catholic<br>Theology Quiz</h1>
-                <p class="subtitle">Theology · history · doctrine · spirituality</p>
+                <p class="subtitle">Theology · history · doctrine · spirituality</p><span class="v13-edition" aria-label="Version 13">V13</span>
                 <div class="divider"><span>&#10013;</span></div>
             </header>
             <div id="start-screen">
@@ -776,12 +817,12 @@ header .divider { display:none; }
                             <h2>Where do you fit in the Catholic theological tradition?</h2>
                             <p>Map your convictions across grace, metaphysics, Scripture, ecclesiology, liturgy, moral theology, and the sacraments—then compare your profile with historical schools and theologians.</p>
                             <button class="start-btn hero-cta" onclick="document.getElementById('depth-section').scrollIntoView({behavior:'smooth'})">Choose your depth</button>
-                            <div class="privacy-note">105-question bank · No account required · Results remain in your browser</div>
+                            <div class="privacy-note">105 active questions · No account · Saved progress stays on this device</div>
                         </div>
                         <div class="sample-result-card">
                             <div class="sample-label">Example profile</div>
-                            <div class="sample-school">Augustinian Thomism</div>
-                            <div class="sample-match">Match 88 / 100</div>
+                            <div class="sample-school">Thomist–Dominican</div>
+                            <div class="sample-match">Illustrative match · 88 / 100</div>
                             <div class="sample-figure">Closest theologian <strong>St. Thomas Aquinas</strong></div>
                             <div class="sample-axis"><span>Synergism</span><div><i style="left:76%"></i></div><span>Monergism</span></div>
                             <div class="sample-axis"><span>Conciliarism</span><div><i style="left:68%"></i></div><span>Ultramontanism</span></div>
@@ -800,10 +841,10 @@ header .divider { display:none; }
                         <div class="section-kicker">Choose your depth</div>
                         <h3>How detailed should your profile be?</h3>
                         <div class="length-options depth-cards">
-                            <label class="length-option" onclick="setQuizLength(30)"><input type="radio" name="ql" value="30"><div class="length-card"><span class="depth-name">Essential</span><span class="length-number">30</span><span class="length-label">~6 minutes · broad orientation</span></div></label>
-                            <label class="length-option" onclick="setQuizLength(60)"><input type="radio" name="ql" value="60" checked><div class="length-card recommended"><span class="recommended-badge">Recommended</span><span class="depth-name">Standard</span><span class="length-number">60</span><span class="length-label">~12 minutes · major schools + axes</span></div></label>
-                            <label class="length-option" onclick="setQuizLength(75)"><input type="radio" name="ql" value="75"><div class="length-card"><span class="depth-name">Advanced</span><span class="length-number">75</span><span class="length-label">~18 minutes · finer distinctions</span></div></label>
-                            <label class="length-option" onclick="setQuizLength(105)"><input type="radio" name="ql" value="105"><div class="length-card"><span class="depth-name">Complete</span><span class="length-number">105</span><span class="length-label">Every active question</span></div></label>
+                            <label class="length-option" ><input type="radio" name="ql" value="30" onchange="setQuizLength(30)"><div class="length-card"><span class="depth-name">Essential</span><span class="length-number">30</span><span class="length-label">~6 minutes · broad orientation</span></div></label>
+                            <label class="length-option" ><input type="radio" name="ql" value="60" onchange="setQuizLength(60)" checked><div class="length-card recommended"><span class="recommended-badge">Recommended</span><span class="depth-name">Standard</span><span class="length-number">60</span><span class="length-label">~12 minutes · major schools + axes</span></div></label>
+                            <label class="length-option" ><input type="radio" name="ql" value="75" onchange="setQuizLength(75)"><div class="length-card"><span class="depth-name">Advanced</span><span class="length-number">75</span><span class="length-label">~18 minutes · finer distinctions</span></div></label>
+                            <label class="length-option" ><input type="radio" name="ql" value="105" onchange="setQuizLength(105)"><div class="length-card"><span class="depth-name">Complete</span><span class="length-number">105</span><span class="length-label">Every active question</span></div></label>
                         </div>
                         <details class="advanced-settings">
                             <summary>Customize quiz</summary>
@@ -812,22 +853,29 @@ header .divider { display:none; }
                                 <div class="focus-cats" id="focus-cats"></div>
                                 <h4>Learning mode</h4>
                                 <div class="mode-toggle">
-                                    <label class="mode-option" onclick="setQuizMode('examination')"><input type="radio" name="qm" value="examination" checked><div class="mode-card"><strong>Examination</strong><span>Representatives and sources unlock after you answer.</span></div></label>
-                                    <label class="mode-option" onclick="setQuizMode('formation')"><input type="radio" name="qm" value="formation"><div class="mode-card"><strong>Formation</strong><span>Definitions and representative theologians remain available as you go.</span></div></label>
+                                    <label class="mode-option" ><input type="radio" name="qm" value="examination" onchange="setQuizMode('examination')" checked><div class="mode-card"><strong>Examination</strong><span>Representatives and sources unlock after you answer.</span></div></label>
+                                    <label class="mode-option" ><input type="radio" name="qm" value="formation" onchange="setQuizMode('formation')"><div class="mode-card"><strong>Formation</strong><span>Definitions and representative theologians remain available as you go.</span></div></label>
                                 </div>
                             </div>
                         </details>
-                        <button class="start-btn" onclick="startQuiz()">Begin assessment</button>
+                        <div id="challenge-notice" class="v13-notice hidden" role="status"></div>
+                        <button class="start-btn" id="begin-btn" onclick="startQuiz()">Begin assessment</button>
                     </section>
                 </div>
             </div>
             <div id="quiz-screen" class="hidden">
-                <div class="category-nav" id="category-nav"></div>
-                <div class="progress-section"><div class="progress-header"><span id="progress-text"></span><span id="answered-count"></span></div><div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div></div>
+                <div class="v13-quiz-tools"><span id="quiz-mode-indicator"></span><div><button type="button" class="v13-text-btn" id="next-unanswered-btn" onclick="jumpToNextUnanswered()">Next unanswered</button><button type="button" id="flag-btn" class="v13-text-btn" aria-pressed="false" onclick="toggleFlag()">Flag for review</button></div></div>
+                <details id="quiz-navigator" class="v13-navigator">
+                    <summary>Question navigator <span id="navigator-summary"></span></summary>
+                    <div class="category-nav" id="category-nav" aria-label="Jump to category"></div>
+                    <div class="question-nav" id="question-nav" aria-label="Jump to question"></div>
+                    <p class="v13-nav-key">Outlined: current · shaded: answered · dot: flagged · dashed: unsure</p>
+                </details>
+                <div class="progress-section"><div class="progress-header"><span id="progress-text"></span><span id="answered-count"></span></div><div class="progress-bar" id="progress-meter" role="progressbar" aria-label="Questions visited and answered" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="progress-fill" id="progress-fill"></div></div></div>
                 <div class="question-card" id="question-card">
                     <div class="question-header"><span class="question-category-tag" id="question-category-tag"></span><span class="question-number" id="question-number"></span></div>
-                    <div class="question-text" id="question-text"></div>
-                    <div class="options" id="options"></div>
+                    <h2 class="question-text" id="question-text" tabindex="-1"></h2>
+                    <div class="options" id="options" role="radiogroup" aria-labelledby="question-text"></div>
                     <button class="idk-btn" id="idk-btn" onclick="selectIDK()">I don’t know / no settled position</button>
                     <div class="intensity-row hidden" id="intensity-row">
                         <div class="intensity-label">Conviction <span>optional</span></div>
@@ -838,11 +886,11 @@ header .divider { display:none; }
                     <button class="panel-toggle sources-toggle" id="sources-toggle" onclick="togglePanel('sources')"><span class="arrow">&#9654;</span> Sources &amp; further reading</button>
                     <div class="panel-content sources-panel" id="sources-panel"><div id="sources-list"></div></div>
                 </div>
-                <div class="navigation"><button class="nav-btn" id="prev-btn" onclick="prevQuestion()">&larr; Back</button><button class="nav-btn primary" id="next-btn" onclick="nextQuestion()">Next &rarr;</button><button class="nav-btn primary hidden" id="results-btn" onclick="showResults()">View profile</button></div>
-                <div class="question-nav" id="question-nav"></div>
+                <div class="navigation"><button class="nav-btn" id="prev-btn" onclick="prevQuestion()">&larr; Back</button><button class="nav-btn primary" id="next-btn" onclick="nextQuestion()">Next &rarr;</button><button class="nav-btn primary hidden" id="results-btn" onclick="finishQuiz()">View profile</button></div>
             </div>
             <div id="results-screen" class="results-screen">
                 <div class="results-header"><div class="eyebrow">Assessment complete</div><h2>Your Theological Profile</h2><p>Your school match and doctrine axes are calculated separately: one compares historical patterns, the other scores the propositions themselves.</p></div>
+                <div id="coverage-content" class="v13-coverage" aria-live="polite"></div>
                 <div id="top-match-container"></div>
                 <section class="result-card result-axis-section"><div class="result-card-heading"><span>Doctrine profile</span><h3>12 Theological Axes</h3></div><div id="axes-content"></div></section>
                 <section class="result-card"><div id="families-content"></div></section>
@@ -879,7 +927,7 @@ header .divider { display:none; }
                     <img id="share-preview" class="share-preview">
                 </div>
                 <div id="challenge-comparison"></div>
-                <div class="retake-section"><button class="nav-btn" onclick="retakeQuiz()">Take the quiz again</button></div>
+                <div class="retake-section"><button class="nav-btn" onclick="returnToAnswers()">Review or change answers</button> <button class="nav-btn" onclick="retakeQuiz()">Take the quiz again</button></div>
             </div>
         </div>
     </div>
@@ -896,7 +944,7 @@ header .divider { display:none; }
     var commandLine = document.getElementById('dos-command-line');
     var command = document.getElementById('dos-command');
     if (!overlay || !output || !commandLine || !command) return;
-    if (localStorage.getItem('ctq-terminal-theme') !== '1') { overlay.style.display = 'none'; return; }
+    try { if (localStorage.getItem('ctq-terminal-theme') !== '1') { overlay.style.display = 'none'; return; } } catch (_) { overlay.style.display = 'none'; return; }
 
     document.body.classList.add('booting');
 
@@ -10339,6 +10387,7 @@ const QUESTIONS = [
 // Retired: Q2 (folded into Q0), Q3 (folded into Q55), Q6 (folded into Q26), Q7 (Q5 overlap),
 // Q22 (Q21 overlap), Q30 (self-identification prompt), Q42 (folded into Q40), Q49 (folded into Q51),
 // Q57 (folded into Q64), and Q97 (folded into Q11).
+const ORIGINAL_CATEGORY_QUESTIONS = Object.fromEntries(CATEGORIES.map(function(c) { return [c.id,c.questions.slice()]; }));
 const RETIRED_QUESTION_INDICES = [2, 3, 6, 7, 22, 30, 42, 49, 57, 97];
 const ACTIVE_QUESTION_INDICES = QUESTIONS.map(function(_, i) { return i; })
     .filter(function(i) { return RETIRED_QUESTION_INDICES.indexOf(i) === -1; });
@@ -14143,7 +14192,11 @@ const V11_SCORING_FIXES = [[45, 0, "remove", "PROG"], [45, 4, "remove", "SEDE"],
     document.head.appendChild(css);
 
     function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function(c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
-    function photo(code) { var P = window.V11_PORTRAITS; return P && code && P[code] ? P[code] : null; }
+    function photo(code) {
+        var P = window.V11_PORTRAITS;
+        var held = ['BANEZ','CATHUNIV','ECUM','MANUAL','NEOPLAT','ORDINAR','PROPORT','RESS','SYNOD'];
+        return P && code && !held.includes(code) && P[code] ? P[code] : null;
+    }
     // Face of a family headline: its own figure (FAM_RENEW) or the school it is built around.
     function familyFaceCode(fam) {
         var f = (typeof V11_FAMILY_FIGURES !== 'undefined') && V11_FAMILY_FIGURES[fam.code];
@@ -14173,7 +14226,7 @@ const V11_SCORING_FIXES = [[45, 0, "remove", "PROG"], [45, 4, "remove", "SEDE"],
         if (!container) return;
 
         // 1. Headline portrait.
-        var faceCode = families[0] ? familyFaceCode(families[0]) : null;
+        var faceCode = container.querySelector('.portrait-container') && families[0] ? familyFaceCode(families[0]) : null;
         var frame = container.querySelector('.portrait-container');
         var p = photo(faceCode), fig = figureFor(faceCode);
         if (frame && p) {
@@ -14188,7 +14241,10 @@ const V11_SCORING_FIXES = [[45, 0, "remove", "PROG"], [45, 4, "remove", "SEDE"],
                 '<div class="v11-portrait-name">' + esc(fig.figure) + '</div>' +
                 (fig.era ? '<div class="v11-portrait-era">' + esc(fig.era) + '</div>' : '') +
                 '<div class="v11-credit">Image: ' + credit(p) + '</div>');
-            shareImg = new Image(); shareImg.src = p.src; shareName = fig.figure || '';
+            // A standalone image cannot carry the full source attribution for CC BY/SA material.
+            if (/^(public domain|cc0(?: 1\.0)?)$/i.test(String(p.license || '').trim())) {
+                shareImg = new Image(); shareImg.src = p.src; shareName = fig.figure || '';
+            }
         }
 
         // 2. "Closest detailed school" gets its person's face.
@@ -14280,6 +14336,7 @@ let quizMode = 'examination';
 // FIX #15: categories the person asked to see more of; boosts their share of a shorter quiz
 // instead of always taking a strictly proportional (and therefore sometimes very thin) slice.
 let focusCategories = [];
+let flaggedQuestions = new Set(); // stable bank IDs, not display positions
 
 // COPY PROMPT
 function copyPrompt() {
@@ -14318,8 +14375,10 @@ function renderFocusCategories() {
     if (!el) return;
     el.innerHTML = '';
     CATEGORIES.forEach(function(cat) {
-        var chip = document.createElement('div');
-        chip.className = 'focus-chip';
+        var chip = document.createElement('button');
+        chip.type = 'button';
+        chip.setAttribute('aria-pressed', String(focusCategories.includes(cat.id)));
+        chip.className = 'focus-chip' + (focusCategories.includes(cat.id) ? ' active' : '');
         chip.textContent = cat.icon + ' ' + cat.shortName;
         chip.onclick = function() { toggleFocusCategory(cat.id, chip); };
         el.appendChild(chip);
@@ -14332,93 +14391,55 @@ function renderFocusCategories() {
 // floor of 2 questions whenever the quiz is long enough to afford it, and (b) lets the person
 // boost specific categories they most want covered via `focusCategories`, set from the start screen.
 function selectQuestionsForQuiz(count) {
-    categoryQuestions = {};
-    var minFloor = count >= CATEGORIES.length * 2 ? 2 : 1;
-
-    var weight = CATEGORIES.map(function(cat) {
-        var w = cat.questions.length;
-        return focusCategories.indexOf(cat.id) !== -1 ? w * 1.75 : w;
-    });
-    var weightSum = weight.reduce(function(a, b) { return a + b; }, 0);
-
-    var nums = CATEGORIES.map(function(cat, i) {
-        var ideal = count * weight[i] / weightSum;
-        var n = Math.round(ideal);
-        n = Math.max(Math.min(minFloor, cat.questions.length), n);
-        n = Math.min(n, cat.questions.length);
-        return n;
-    });
-
-    // Reconcile so the total lands as close to `count` as possible without violating floors/caps.
-    // Larger (or focus-boosted) categories absorb the slack first.
-    var diff = count - nums.reduce(function(a, b) { return a + b; }, 0);
-    var order = CATEGORIES.map(function(_, i) { return i; })
-        .sort(function(a, b) { return weight[b] - weight[a]; });
-    var guard = 0;
-    while (diff !== 0 && guard < 1000) {
-        guard++;
-        var moved = false;
-        for (var oi = 0; oi < order.length; oi++) {
-            var i = order[oi];
-            var cap = CATEGORIES[i].questions.length;
-            if (diff > 0 && nums[i] < cap) { nums[i]++; diff--; moved = true; }
-            else if (diff < 0 && nums[i] > minFloor) { nums[i]--; diff++; moved = true; }
-            if (diff === 0) break;
-        }
-        if (!moved) break;
-    }
-
-    CATEGORIES.forEach(function(cat, i) {
-        var shuffled = cat.questions.slice().sort(function() { return Math.random() - 0.5; });
-        categoryQuestions[cat.id] = shuffled.slice(0, nums[i]).sort(function(a, b) { return a - b; });
-    });
-
-    var all = [];
-    CATEGORIES.forEach(function(cat) { all = all.concat(categoryQuestions[cat.id] || []); });
-
-    // v10: Every ordinary quiz depth is designed to produce a meaningful 12-axis profile.
-    // One direct anchor question per axis is guaranteed; remaining slots are still sampled by
-    // category. This prevents a short quiz from reporting an axis based on accidental indirect evidence.
-    var axisAnchors = [26, 28, 5, 93, 11, 21, 40, 51, 0, 134, 65, 107]
-        .filter(function(qi) { return RETIRED_QUESTION_INDICES.indexOf(qi) === -1; });
-    if (count >= axisAnchors.length) {
-        axisAnchors.forEach(function(qi) {
-            if (all.indexOf(qi) === -1) all.push(qi);
-        });
-        // Trim non-anchor questions if forcing anchors pushed the sample over the requested depth.
-        while (all.length > count) {
-            var removable = -1;
-            for (var r = all.length - 1; r >= 0; r--) {
-                if (axisAnchors.indexOf(all[r]) === -1) { removable = r; break; }
-            }
-            if (removable === -1) break;
-            all.splice(removable, 1);
-        }
-        // Rebuild category lists so navigation/progress always reflects the actual selected set.
-        categoryQuestions = {};
-        CATEGORIES.forEach(function(cat) {
-            categoryQuestions[cat.id] = all.filter(function(qi) { return cat.questions.indexOf(qi) >= 0; }).sort(function(a,b){return a-b;});
-        });
-        all = [];
-        CATEGORIES.forEach(function(cat) { all = all.concat(categoryQuestions[cat.id] || []); });
-    }
-    // Challenge mode: use challenger's questions
+    // Preserve an invited question order, including retired IDs, for comparable legacy links.
     if (window._challengeQuestions) {
-        all = window._challengeQuestions.filter(function(qi) { return RETIRED_QUESTION_INDICES.indexOf(qi) === -1; });
+        var challenge = window._challengeQuestions.slice();
         window._challengeQuestions = null;
-        // Rebuild categoryQuestions from the challenge set
-        categoryQuestions = {};
-        CATEGORIES.forEach(function(cat) {
-            categoryQuestions[cat.id] = all.filter(function(qi) { return cat.questions.indexOf(qi) >= 0; });
-        });
+        rebuildCategoryQuestions(challenge);
+        return challenge;
     }
-    return all;
+    count = Math.max(1, Math.min(ACTIVE_QUESTION_INDICES.length, Math.floor(count)));
+    var chosen = new Set();
+    var anchors = [26, 28, 5, 93, 11, 21, 40, 51, 0, 134, 65, 107];
+    if (count >= anchors.length) anchors.forEach(function(qi) {
+        if (ACTIVE_QUESTION_INDICES.includes(qi)) chosen.add(qi);
+    });
+    // Fisher–Yates sampling plus a category floor, then allocate by weighted target deficit.
+    var pools = CATEGORIES.map(function(cat) {
+        var list = cat.questions.filter(function(qi) { return !chosen.has(qi); });
+        for (var j = list.length - 1; j > 0; j--) {
+            var k = Math.floor(Math.random() * (j + 1));
+            var swap = list[j]; list[j] = list[k]; list[k] = swap;
+        }
+        return list;
+    });
+    var targets = CATEGORIES.map(function(cat) {
+        return cat.questions.length * (focusCategories.includes(cat.id) ? 1.75 : 1);
+    });
+    var totalWeight = targets.reduce(function(a,b) { return a+b; }, 0);
+    function categoryCount(i) { return CATEGORIES[i].questions.filter(function(qi) { return chosen.has(qi); }).length; }
+    var floor = count >= 30 ? 2 : 1;
+    CATEGORIES.forEach(function(cat, i) {
+        while (chosen.size < count && categoryCount(i) < floor && pools[i].length) chosen.add(pools[i].pop());
+    });
+    while (chosen.size < count) {
+        var best = -1, deficit = -Infinity;
+        pools.forEach(function(pool,i) {
+            var d = count * targets[i] / totalWeight - categoryCount(i);
+            if (pool.length && d > deficit) { best = i; deficit = d; }
+        });
+        if (best < 0) break;
+        chosen.add(pools[best].pop());
+    }
+    var result = CATEGORIES.flatMap(function(cat) { return cat.questions.filter(function(qi) { return chosen.has(qi); }); });
+    rebuildCategoryQuestions(result);
+    return result;
 }
 
 function toggleFocusCategory(catId, btn) {
     var idx = focusCategories.indexOf(catId);
     if (idx === -1) { focusCategories.push(catId); } else { focusCategories.splice(idx, 1); }
-    if (btn) btn.classList.toggle('active', idx === -1);
+    if (btn) { btn.classList.toggle('active', idx === -1); btn.setAttribute('aria-pressed', String(idx === -1)); }
 }
 
 function initScores() {
@@ -14434,6 +14455,8 @@ function startQuiz() {
     document.getElementById('copy-prompt-btn').style.display = '';
     initScores();
     selectedQuestions = selectQuestionsForQuiz(quizLength);
+    quizLength = selectedQuestions.length;
+    flaggedQuestions = new Set();
     answers = new Array(selectedQuestions.length).fill(null);
     intensities = new Array(selectedQuestions.length).fill(DEFAULT_INTENSITY);
     maxPossibleForQuiz = computeMaxPossible(selectedQuestions);
@@ -14441,6 +14464,8 @@ function startQuiz() {
     buildCategoryNav();
     buildQuestionNav();
     renderQuestion();
+    saveProgress();
+    document.getElementById('question-text').focus();
 }
 
 // CATEGORY NAV
@@ -14481,12 +14506,12 @@ function jumpToCategory(catIdx) {
     var catQs = categoryQuestions[cat.id] || [];
     if (!catQs.length) return;
     var si = selectedQuestions.indexOf(catQs[0]);
-    if (si !== -1) { currentQuestion = si; renderQuestion(); window.scrollTo(0, 0); }
+    if (si !== -1) navigateTo(si);
 }
 
 function getCategoryForQuestion(qi) {
     for (var i = 0; i < CATEGORIES.length; i++) {
-        if (CATEGORIES[i].questions.includes(qi)) return CATEGORIES[i];
+        if (ORIGINAL_CATEGORY_QUESTIONS[CATEGORIES[i].id].includes(qi)) return CATEGORIES[i];
     }
     return CATEGORIES[0];
 }
@@ -14495,20 +14520,26 @@ function getCategoryForQuestion(qi) {
 function buildQuestionNav() {
     var nav = document.getElementById('question-nav');
     nav.innerHTML = '';
-    for (var i = 0; i < selectedQuestions.length; i++) {
-        var dot = document.createElement('div');
+    selectedQuestions.forEach(function(qi, i) {
+        var dot = document.createElement('button');
+        dot.type = 'button';
         dot.className = 'q-dot';
         dot.textContent = i + 1;
-        dot.onclick = (function(idx) { return function() { currentQuestion = idx; renderQuestion(); window.scrollTo(0, 0); }; })(i);
+        dot.onclick = function() { navigateTo(i); };
         nav.appendChild(dot);
-    }
+    });
 }
 
 function updateQuestionNav() {
     document.querySelectorAll('.q-dot').forEach(function(dot, i) {
-        dot.className = 'q-dot' + (answers[i] !== null ? ' answered' : '') + (i === currentQuestion ? ' current' : '');
+        var flagged = flaggedQuestions.has(selectedQuestions[i]);
+        var state = answers[i] === null ? 'unanswered' : answers[i] === -1 ? 'unsure' : 'answered';
+        dot.className = 'q-dot ' + state + (flagged ? ' flagged' : '') + (i === currentQuestion ? ' current' : '');
+        dot.setAttribute('aria-label', 'Question ' + (i+1) + ', ' + state + (flagged ? ', flagged' : ''));
+        if (i === currentQuestion) dot.setAttribute('aria-current','step'); else dot.removeAttribute('aria-current');
     });
     updateCategoryNav();
+    updateV13Progress();
 }
 
 // HELPER: remove explicit school/tradition labels from answer text before it is shown.
@@ -14552,7 +14583,6 @@ function renderQuestion() {
     var cat = getCategoryForQuestion(qi);
     var total = selectedQuestions.length;
     var answeredN = answers.filter(function(a) { return a !== null; }).length;
-    var hasAnswer = answers[currentQuestion] !== null;
 
     document.getElementById('progress-text').textContent = 'Question ' + (currentQuestion + 1) + ' of ' + total;
     document.getElementById('answered-count').textContent = 'Answered: ' + answeredN + ' / ' + total;
@@ -14567,22 +14597,20 @@ function renderQuestion() {
         var displayed = displayOptionText(opt[0]);
         var label = document.createElement('label');
         label.className = 'option' + (answers[currentQuestion] === i ? ' selected' : '');
-        var tagHtml = '';
-        // v7: show a structured attribution only after answering, avoiding labels that prime the choice.
-        if (hasAnswer) {
-            var meta = v7OptionMetadata(qi, i);
-            var reps = meta.figures.map(function(f){ return f.name; }).join('; ');
-            tagHtml = '<div class="school-tag">' +
-                (reps ? '<div class="school-tag-row"><strong>Representative theologians / witnesses:</strong> ' + reps + '</div>' : '<div class="school-tag-row">No single representative witness is assigned.</div>') +
-                '<div class="school-tag-row school-tag-status"><strong>Status:</strong> ' + meta.status + '</div>' +
-                '<div class="school-tag-row school-tag-confidence">' + meta.confidence + '</div></div>';
-        }
-        label.innerHTML = '<input type="radio" name="answer" value="' + i + '"><div class="option-radio"></div><div class="option-text">' + displayed + '</div>';
-        label.onclick = function() { selectOption(i); };
+        var radio = document.createElement('input');
+        radio.type = 'radio'; radio.name = 'answer'; radio.value = i;
+        radio.checked = answers[currentQuestion] === i;
+        radio.addEventListener('change', function() { if (radio.checked) selectOption(i); });
+        var indicator = document.createElement('span');
+        indicator.className = 'option-radio'; indicator.setAttribute('aria-hidden','true');
+        var optionText = document.createElement('span');
+        optionText.className = 'option-text'; optionText.textContent = displayed;
+        label.append(radio, indicator, optionText);
         optDiv.appendChild(label);
     });
 
     document.getElementById('idk-btn').classList.toggle('selected', answers[currentQuestion] === -1);
+    document.getElementById('idk-btn').setAttribute('aria-pressed', String(answers[currentQuestion] === -1));
     renderIntensityRow();
     renderSaints(qi);
     renderSources(qi);
@@ -14594,6 +14622,7 @@ function renderQuestion() {
 
     ['saints', 'sources'].forEach(function(p) {
         document.getElementById(p + '-toggle').classList.remove('open');
+        document.getElementById(p + '-toggle').setAttribute('aria-expanded','false');
         document.getElementById(p + '-panel').classList.remove('open');
     });
     updatePanelLockState();
@@ -14619,6 +14648,7 @@ function renderIntensityRow() {
         b.type = 'button';
         b.className = 'intensity-btn' + (Math.abs(current - level.mult) < 0.001 ? ' active' : '');
         b.textContent = level.label;
+        b.setAttribute('aria-pressed', String(Math.abs(current - level.mult) < 0.001));
         b.onclick = function() { setIntensity(level.mult); };
         btnsDiv.appendChild(b);
     });
@@ -14637,7 +14667,10 @@ function setIntensity(mult) {
 function updatePanelLockState() {
     var locked = quizMode === 'examination' && answers[currentQuestion] === null;
     ['saints', 'sources'].forEach(function(p) {
-        document.getElementById(p + '-toggle').classList.toggle('locked', locked);
+        var button = document.getElementById(p + '-toggle');
+        button.classList.toggle('locked', locked);
+        button.disabled = locked;
+        button.setAttribute('aria-controls', p + '-panel');
     });
 }
 
@@ -14669,43 +14702,34 @@ function togglePanel(name) {
     // FIX #11: locked panels don't open in Examination mode until the question is answered.
     if (quizMode === 'examination' && answers[currentQuestion] === null) return;
     document.getElementById(name + '-toggle').classList.toggle('open');
-    document.getElementById(name + '-panel').classList.toggle('open');
+    var open = document.getElementById(name + '-panel').classList.toggle('open');
+    document.getElementById(name + '-toggle').setAttribute('aria-expanded', String(open));
 }
 
 // SELECTION
 function selectOption(i) {
-    var wasNull = answers[currentQuestion] === null;
+    var q = QUESTIONS[selectedQuestions[currentQuestion]];
+    if (!q || !Number.isInteger(i) || i < 0 || i >= q.options.length) return;
     answers[currentQuestion] = i;
-    // FIX #6: default to "hold firmly" the first time this question gets a real answer (including
-    // coming back from "I Don't Know", which clears intensity since it isn't a held position).
-    if (intensities[currentQuestion] === undefined || intensities[currentQuestion] === null) {
-        intensities[currentQuestion] = DEFAULT_INTENSITY;
-    }
-    // Re-render to reveal school tags now that an answer is selected
-    if (wasNull) {
-        renderQuestion();
-    } else {
-        document.querySelectorAll('.option').forEach(function(o, j) { o.classList.toggle('selected', j === i); });
-        renderIntensityRow();
-        updatePanelLockState();
-    }
-    document.getElementById('idk-btn').classList.remove('selected');
-    updateProgress();
+    if (intensities[currentQuestion] == null) intensities[currentQuestion] = DEFAULT_INTENSITY;
+    document.querySelectorAll('.option').forEach(function(o,j) {
+        o.classList.toggle('selected', j === i);
+        o.querySelector('input').checked = j === i;
+    });
+    var idk = document.getElementById('idk-btn');
+    idk.classList.remove('selected'); idk.setAttribute('aria-pressed','false');
+    renderIntensityRow(); updatePanelLockState(); updateProgress();
 }
 
 function selectIDK() {
-    var wasNull = answers[currentQuestion] === null;
     answers[currentQuestion] = -1;
     intensities[currentQuestion] = null;
-    if (wasNull) {
-        renderQuestion();
-    } else {
-        document.querySelectorAll('.option').forEach(function(o) { o.classList.remove('selected'); });
-        renderIntensityRow();
-        updatePanelLockState();
-    }
-    document.getElementById('idk-btn').classList.add('selected');
-    updateProgress();
+    document.querySelectorAll('.option').forEach(function(o) {
+        o.classList.remove('selected'); o.querySelector('input').checked = false;
+    });
+    var idk = document.getElementById('idk-btn');
+    idk.classList.add('selected'); idk.setAttribute('aria-pressed','true');
+    renderIntensityRow(); updatePanelLockState(); updateProgress();
 }
 
 function updateProgress() {
@@ -14716,11 +14740,10 @@ function updateProgress() {
 }
 
 function nextQuestion() {
-    if (answers[currentQuestion] === null && !confirm('Skip this question?')) return;
-    if (currentQuestion < selectedQuestions.length - 1) { currentQuestion++; renderQuestion(); window.scrollTo(0, 0); }
+    if (currentQuestion < selectedQuestions.length - 1) navigateTo(currentQuestion + 1);
 }
 function prevQuestion() {
-    if (currentQuestion > 0) { currentQuestion--; renderQuestion(); window.scrollTo(0, 0); }
+    if (currentQuestion > 0) navigateTo(currentQuestion - 1);
 }
 
 // SCORING
@@ -14779,7 +14802,8 @@ function calculateScores() {
             for (var ri = 0; ri < rules.length; ri++) {
                 var rule = rules[ri];
                 if (rule.q !== qi) continue;
-                var pos = (rule.p && rule.p[ans] !== undefined) ? rule.p[ans] : 0;
+                if (!rule.p || !Number.isFinite(rule.p[ans])) continue;
+                var pos = rule.p[ans];
                 axisScores[axisCode] += rule.w * pos * intensity;
                 axisMaxPossible[axisCode] += Math.abs(rule.w) * intensity;
                 axisQuestionCount[axisCode] += 1;
@@ -14833,7 +14857,7 @@ function getAllSchoolResults() {
     return SCHOOLS.map(function(s) { return getSchoolResult(s[0]); });
 }
 function isSeparatedBrethren(code) {
-    return SEPARATED_BRETHREN_CODES.indexOf(code) !== -1;
+    return V7_NON_CATHOLIC_CODES.indexOf(code) !== -1;
 }
 function isPrimaryCatholic(code) {
     return PRIMARY_CATHOLIC_CODES.indexOf(code) !== -1;
@@ -14856,19 +14880,27 @@ function getCatholicFamilyResults() {
         var base = denominator > 0 ? numerator / denominator : 0;
         var memberCoverage = represented / family.members.length;
         var score = base * (0.88 + 0.12 * memberCoverage);
+        var tested = 0, supported = 0, codes = family.members.map(function(m) { return m[0]; });
+        selectedQuestions.forEach(function(qi,i) {
+            if (!isPosition(answers[i])) return;
+            var q = QUESTIONS[qi];
+            if (q.options.some(function(opt) { return codes.some(function(c) { return (opt[1][c] || 0) > 0; }); })) tested++;
+            if (codes.some(function(c) { return (q.options[answers[i]][1][c] || 0) > 0; })) supported++;
+        });
         return Object.assign({}, family, {
-            score: score,
+            score: score, tested: tested, supported: supported,
             represented: represented,
             memberCoverage: memberCoverage,
             evidence: denominator > 0 ? evidenceWeighted / denominator : 0
         });
-    }).filter(function(f) { return f.score > 0; }).sort(function(a, b) { return b.score - a.score; });
+    }).filter(function(f) { return f.score > 0 && f.tested >= MIN_QUESTIONS_THRESHOLD && f.supported >= 2; }).sort(function(a, b) { return b.score - a.score || b.tested - a.tested; });
 }
 function renderFamilyResults(families) {
-    var html = '<div class="family-intro">Your headline result is now a broad Catholic theological family. Narrow schools, religious orders, political outlooks, and separated traditions remain available in the detailed results, but cannot outrank a family on only one or two questions.</div><div class="family-grid">';
+    var html = '<div class="family-intro">Families combine related schools. Four distinct tested questions and at least two supportive answers are required. Scores measure affinity, not probability, orthodoxy, or membership.</div><div class="family-grid">';
+    if (!families.length) return html + '<p>No family meets the evidence threshold yet.</p></div>';
     families.forEach(function(f, i) {
         var members = f.members.slice(0, 5).map(function(m) { return SCHOOL_NAME[m[0]] || m[0]; }).join(' · ');
-        html += '<div class="family-card' + (i === 0 ? ' top' : '') + '"><div class="family-card-head"><div class="family-name">' + (i === 0 ? '✦ ' : '') + f.name + '</div><div class="family-score">' + f.score.toFixed(1) + '%</div></div><div class="rank-bar-bg"><div class="rank-bar-fill" style="width:' + Math.min(100, f.score) + '%"></div></div><div class="family-summary">' + f.summary + '</div><div class="family-members">Built from: ' + members + (f.members.length > 5 ? '…' : '') + ' · ' + confidenceLabel(Math.round(f.evidence)) + ' confidence</div></div>';
+        html += '<div class="family-card' + (i === 0 ? ' top' : '') + '"><div class="family-card-head"><div class="family-name">' + (i === 0 ? '✦ ' : '') + f.name + '</div><div class="family-score">' + f.score.toFixed(1) + '%</div></div><div class="rank-bar-bg"><div class="rank-bar-fill" style="width:' + Math.min(100, f.score) + '%"></div></div><div class="family-summary">' + f.summary + '</div><div class="family-members">Built from: ' + members + (f.members.length > 5 ? '…' : '') + ' · ' + f.tested + ' tested · ' + f.supported + ' supportive</div></div>';
     });
     return html + '</div>';
 }
@@ -14877,7 +14909,7 @@ function renderSchoolRows(items, limit) {
     items.slice(0, limit || items.length).forEach(function(r, i) {
         var hetero = HETERODOXY_STATUS[r.code];
         var warn = hetero ? ' <span title="' + (hetero.title || '') + '" style="cursor:help;">⚠️</span>' : '';
-        html += '<div class="school-rank" onclick="toggleDrillDown(\'' + r.code + '\', this)"><div class="rank-num">' + (i + 1) + '</div><div class="rank-info"><div class="rank-name">' + r.name + warn + '</div><div class="rank-detail">' + r.rawPct.toFixed(0) + '% raw · ' + r.evidence + ' evidence questions · ' + confidenceLabel(r.evidence) + ' confidence</div><div class="rank-bar-bg"><div class="rank-bar-fill" style="width:' + r.normalized + '%"></div></div></div><div class="rank-score">' + r.normalized.toFixed(1) + '%</div></div>';
+        html += '<div class="school-rank" onclick="toggleDrillDown(\'' + r.code + '\', this)"><div class="rank-num">' + (i + 1) + '</div><div class="rank-info"><div class="rank-name">' + r.name + warn + '</div><div class="rank-detail">' + r.rawPct.toFixed(0) + '% raw · ' + r.evidence + ' evidence questions · ' + confidenceLabel(r.evidence) + ' evidence</div><div class="rank-bar-bg"><div class="rank-bar-fill" style="width:' + r.normalized + '%"></div></div></div><div class="rank-score">' + r.normalized.toFixed(1) + '%</div></div>';
     });
     return html;
 }
@@ -14897,13 +14929,14 @@ function renderApproachMap() {
     var computed = APPROACH_SPECTRA.map(function(spec) {
         return { spec: spec, result: computeApproachSpectrum(spec) };
     });
-    var strongest = computed.slice().sort(function(a, b) { return Math.abs(b.result.value) - Math.abs(a.result.value); }).slice(0, 3);
+    var strongest = computed.filter(function(item) { return item.result.support > 0 && Math.abs(item.result.value) > 0.12; }).sort(function(a, b) { return Math.abs(b.result.value) - Math.abs(a.result.value); }).slice(0, 3);
     var phrases = strongest.map(function(item) {
         return item.result.value < 0 ? item.spec.left.toLowerCase() : item.spec.right.toLowerCase();
     });
     var html = '<div class="approach-summary"><strong>Overall approach:</strong> ' + (phrases.length ? phrases.join('; ') : 'not enough evidence yet') + '. These lines synthesize your detailed Catholic-school scores; they are interpretive coordinates rather than denominational verdicts.</div>';
     computed.forEach(function(item) {
         var spec = item.spec, result = item.result;
+        if (result.support <= 0) return;
         var pct = Math.max(4, Math.min(96, 50 + result.value * 46));
         var labels = Object.keys(spec.positions).sort(function(a,b) { return spec.positions[a] - spec.positions[b]; });
         var markerHtml = labels.map(function(code, index) {
@@ -14911,7 +14944,7 @@ function renderApproachMap() {
             var left = 50 + spec.positions[code] * 46;
             return '<span class="approach-school-marker" style="left:' + left + '%;top:' + (index % 2 ? '-31px' : '-19px') + '" title="' + (SCHOOL_NAME[code] || code) + '">' + (SCHOOL_NAME[code] || code).replace(/\s*\(.+?\)/g,'').substring(0,13) + '</span>';
         }).join('');
-        html += '<div class="approach-axis"><div class="approach-axis-title">' + spec.name + '</div><div class="approach-track">' + markerHtml + '<div class="approach-user-marker" style="left:' + pct + '%" title="Your position"></div></div><div class="approach-endpoints"><span>' + spec.left + '</span><span>' + spec.right + '</span></div><div class="approach-confidence">Based on ' + result.evidence + ' weighted school-evidence points</div></div>';
+        html += '<div class="approach-axis"><div class="approach-axis-title">' + spec.name + '</div><div class="approach-track">' + markerHtml + '<div class="approach-user-marker" style="left:' + pct + '%" title="Your position"></div></div><div class="approach-endpoints"><span>' + spec.left + '</span><span>' + spec.right + '</span></div><div class="approach-confidence">Based on ' + result.evidence + ' weighted school-evidence points</div><div class="approach-mobile-legend">Schools, left to right: ' + labels.map(function(code){return SCHOOL_NAME[code] || code;}).join(' · ') + '</div></div>';
     });
     return html;
 }
@@ -14935,30 +14968,35 @@ function showResults() {
     var families = getCatholicFamilyResults();
 
     var topFamily = families[0];
-    var topSchool = primaryRanked[0] || allResults.filter(function(r) { return r.raw > 0; }).sort(function(a,b) { return b.normalized - a.normalized; })[0];
-    if (!topFamily && !topSchool) return;
+    var topSchool = primaryRanked[0];
+    renderCoverage();
 
-    var portraitCode = topFamily ? topFamily.portrait : topSchool.code;
-    var portraitSvg = PORTRAITS[portraitCode] || PORTRAITS['_DEFAULT'] || '';
+    var portraitCode = topFamily ? topFamily.portrait : null;
+    var portraitSvg = portraitCode ? (PORTRAITS[portraitCode] || PORTRAITS['_DEFAULT'] || '') : '';
     var portraitHtml = portraitSvg ? '<div class="portrait-container"><div class="portrait-frame">' + portraitSvg + '</div></div>' : '';
-    var stdResult = getSchoolResult('STD');
-    var familyConfidence = topFamily ? confidenceLabel(Math.round(topFamily.evidence)) : confidenceLabel(topSchool.evidence);
-    var headlineName = topFamily ? topFamily.name : topSchool.name;
-    var headlineScore = topFamily ? topFamily.score : topSchool.normalized;
-    var headlineSummary = topFamily ? topFamily.summary : ((SCHOOL_DESC[topSchool.code] || {}).summary || '');
-    var anchorResult = topSchool || getSchoolResult(portraitCode);
-    var anchorFigure = SCHOOL_FIGURES[anchorResult.code] || SCHOOL_FIGURES[portraitCode] || { figure:'', era:'', bio:'' };
+    var familyConfidence = topFamily ? confidenceLabel(Math.round(topFamily.evidence)) : 'limited';
+    var headlineName = topFamily ? topFamily.name : 'No supported family match yet';
+    var headlineScore = topFamily ? topFamily.score : 0;
+    var headlineSummary = topFamily ? topFamily.summary : 'Answer more questions with a settled position to build a supported profile. Uncertain and skipped answers do not contribute to matching.';
+    var anchorResult = topSchool || null;
+    var anchorFigure = anchorResult ? (SCHOOL_FIGURES[anchorResult.code] || {}) : {};
 
+    var near = topFamily && families[1] && topFamily.score - families[1].score <= 3;
     document.getElementById('top-match-container').innerHTML = portraitHtml +
-        '<div class="top-match"><div class="top-match-label">Primary Catholic Theological Family</div><div class="top-match-name">' + headlineName + '</div><div class="top-match-score">Match ' + headlineScore.toFixed(0) + ' / 100 · ' + familyConfidence + ' confidence</div><div class="top-match-summary">' + headlineSummary + '</div>' +
-        '<div class="figure-section"><div class="figure-label">Closest Detailed Catholic School</div><div class="figure-name">' + anchorResult.name + '</div><div class="figure-era">' + anchorResult.rawPct.toFixed(0) + '% raw · ' + anchorResult.evidence + ' evidence questions</div><div class="figure-bio">' + (anchorFigure.figure ? anchorFigure.figure + (anchorFigure.era ? ' (' + anchorFigure.era + ')' : '') + ' — ' + anchorFigure.bio : '') + '</div></div></div>';
+        '<div class="top-match"><div class="top-match-label">' + (topFamily ? 'Closest Catholic Theological Family' : 'Evidence needed') + '</div><div class="top-match-name">' + headlineName + '</div>' +
+        (topFamily ? '<div class="top-match-score">Alignment ' + headlineScore.toFixed(0) + ' / 100 · ' + familyConfidence + ' evidence</div>' : '') +
+        '<div class="top-match-summary">' + headlineSummary + '</div>' +
+        (near ? '<div class="v13-notice">Close result: ' + families[1].name + ' is within 3 alignment points. Treat both as plausible affinities, not a definitive classification.</div>' : '') +
+        '<div class="figure-section"><div class="figure-label">Closest detailed Catholic school</div>' +
+        (anchorResult ? '<div class="figure-name">' + anchorResult.name + '</div><div class="figure-era">' + anchorResult.rawPct.toFixed(0) + '% raw · ' + anchorResult.evidence + ' evidence questions</div><div class="figure-bio">' + (anchorFigure.figure ? anchorFigure.figure + (anchorFigure.era ? ' (' + anchorFigure.era + ')' : '') + ' — ' + anchorFigure.bio : '') + '</div>' : '<div class="figure-bio">No detailed school meets the primary evidence threshold.</div>') + '</div></div>';
+
 
     document.getElementById('families-content').innerHTML = '<h3 class="result-section-title" style="margin-top:0;">Catholic Theological Families</h3>' + renderFamilyResults(families);
 
     document.getElementById('ecclesial-content').innerHTML = '<h3 class="result-section-title" style="margin-top:0;">Closest Ecclesial Analogues</h3>' + renderEcclesialAnalogues();
 
     var rc = document.getElementById('rankings-content');
-    rc.innerHTML = '<h3 class="result-section-title" style="margin-top:0;">Primary Catholic Schools</h3><div class="result-section-note">Only broad Catholic theological schools with at least ' + MIN_QUESTIONS_THRESHOLD + ' evidence-bearing questions can enter this ranking.</div>' + renderSchoolRows(primaryRanked, 25);
+    rc.innerHTML = '<h3 class="result-section-title" style="margin-top:0;">Primary Catholic Schools</h3><div class="result-section-note">Only broad Catholic theological schools with at least ' + MIN_QUESTIONS_THRESHOLD + ' evidence-bearing questions can enter this ranking.</div>' + (primaryRanked.length ? renderSchoolRows(primaryRanked, 25) : '<p class="result-section-note">No primary school meets the threshold yet.</p>');
     if (secondaryCatholic.length) {
         rc.innerHTML += '<h3 class="result-section-title">Specialist Catholic Affinities</h3><div class="result-section-note">Narrow moral, liturgical, political, spiritual, or irregular profiles. These remain informative but are not eligible for the headline result.</div>' + renderSchoolRows(secondaryCatholic, 20);
     }
@@ -14976,10 +15014,13 @@ function showResults() {
         var maxP = axisMaxPossible[code] || 1;
         var qCount = axisQuestionCount[code] || 0;
         var eps = AXIS_ENDPOINTS[code] || ['Left', 'Right'];
-        if (qCount < 1) return;
+        if (qCount < 1) {
+            ac.innerHTML += '<div class="axis-row doctrine-axis-card v13-axis-empty"><div class="axis-header"><span class="axis-name">' + name + '</span><span class="axis-position">Not measured</span></div><div class="axis-labels axis-labels-top"><span>' + eps[0] + '</span><span>' + eps[1] + '</span></div><div class="axis-note">No settled answer to a question measuring this axis.</div></div>';
+            return;
+        }
         var normalized = Math.max(-1, Math.min(1, raw / maxP));
         var pct = Math.max(5, Math.min(95, 50 + normalized * 45));
-        var confLabel = qCount >= 8 ? '' : ' <span style="font-size:0.65rem;opacity:0.5;">(' + qCount + 'q)</span>';
+        var confLabel = ' <span class="v13-axis-count">(' + qCount + (qCount === 1 ? ' question' : ' questions') + ')</span>';
         ac.innerHTML += '<div class="axis-row doctrine-axis-card"><div class="axis-header"><span class="axis-name">' + name + confLabel + '</span><span class="axis-position">' + (normalized < -0.12 ? eps[0] : (normalized > 0.12 ? eps[1] : 'Mediating')) + '</span></div><div class="axis-labels axis-labels-top"><span>' + eps[0] + '</span><span>' + eps[1] + '</span></div><div class="axis-bar"><div class="axis-midline"></div><div class="axis-marker" style="left:calc(' + pct + '% - 9px)"></div></div><div class="axis-note">' + (AXIS_NOTES[code] || '') + '</div></div>';
     });
 
@@ -14991,10 +15032,8 @@ function showResults() {
     document.getElementById('timeline-content').innerHTML = '<h3 style="font-family:Cormorant Garamond,serif;color:var(--verd);margin-bottom:1rem;">Your Theological Lineage</h3>' + renderTimeline();
     document.getElementById('neighbors-content').innerHTML = '<h3 style="font-family:Cormorant Garamond,serif;color:var(--verd);margin-bottom:1rem;">Theological Neighbors</h3>' + renderNeighborsMap();
 
-    if (window._challengeData) {
-        document.getElementById('challenge-comparison').innerHTML = renderChallengeComparison(window._challengeData);
-    }
-    var decisive = getMostDecisiveQuestions(anchorResult.code);
+    document.getElementById('challenge-comparison').innerHTML = window._challengeData ? renderChallengeComparison(window._challengeData) : '';
+    var decisive = anchorResult ? getMostDecisiveQuestions(anchorResult.code) : [];
     if (decisive.length > 0) {
         var dhtml = '<div style="margin-top:0.75rem;padding-top:0.75rem;border-top:1px solid var(--border);"><div style="font-size:0.7rem;color:var(--text-dim);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:0.3rem;">Most decisive answers for ' + anchorResult.name + '</div>';
         decisive.forEach(function(d) {
@@ -15018,6 +15057,15 @@ function switchTab(name) {
 }
 
 function retakeQuiz() {
+    clearProgress();
+    window._challengeData = null; window._challengeQuestions = null;
+    document.getElementById('challenge-notice').classList.add('hidden');
+    document.getElementById('begin-btn').textContent = 'Begin assessment';
+    document.getElementById('challenge-link-container').innerHTML = '';
+    var banner = document.getElementById('resume-banner'); if (banner) banner.remove();
+    if (new URLSearchParams(location.hash.slice(1)).has('challenge') || new URLSearchParams(location.search).has('challenge')) {
+        try { history.replaceState(null,'',location.href.split('#')[0].split('?')[0]); } catch (_) {}
+    }
     document.getElementById('results-screen').style.display = 'none';
     document.getElementById('quiz-screen').classList.add('hidden');
     document.getElementById('start-screen').classList.remove('hidden');
@@ -15039,6 +15087,7 @@ function saveProgress() {
         localStorage.setItem('cq_length', quizLength);
         localStorage.setItem('cq_catqs', JSON.stringify(categoryQuestions));
         localStorage.setItem('cq_time', Date.now());
+        localStorage.setItem('cq_flags', JSON.stringify(Array.from(flaggedQuestions)));
     } catch(e) {}
 }
 
@@ -15046,33 +15095,31 @@ function loadProgress() {
     try {
         var saved = localStorage.getItem('cq_answers');
         if (!saved) return null;
-        var age = Date.now() - parseInt(localStorage.getItem('cq_time') || '0');
-        if (age > 7 * 24 * 3600 * 1000) { clearProgress(); return null; }
-        var answersParsed = JSON.parse(saved);
-        var savedIntensities = JSON.parse(localStorage.getItem('cq_intensities') || 'null');
-        return {
-            answers: answersParsed,
-            // Backward-compatible: progress saved before intensity capture existed gets the default.
-            intensities: (savedIntensities && savedIntensities.length === answersParsed.length)
-                ? savedIntensities : new Array(answersParsed.length).fill(DEFAULT_INTENSITY),
-            mode: localStorage.getItem('cq_mode') || 'formation',
-            selected: JSON.parse(localStorage.getItem('cq_selected')),
-            current: parseInt(localStorage.getItem('cq_current')),
-            length: parseInt(localStorage.getItem('cq_length')),
-            catqs: JSON.parse(localStorage.getItem('cq_catqs'))
-        };
-    } catch(e) { return null; }
+        var age = Date.now() - Number(localStorage.getItem('cq_time'));
+        if (!Number.isFinite(age) || age < 0 || age > 7*24*3600*1000) { clearProgress(); return null; }
+        var selected = JSON.parse(localStorage.getItem('cq_selected') || 'null');
+        var parsed = validateResponseSet({q:selected,a:JSON.parse(saved)});
+        if (!parsed) return null;
+        var old = JSON.parse(localStorage.getItem('cq_intensities') || 'null');
+        var current = Number(localStorage.getItem('cq_current'));
+        var flags = JSON.parse(localStorage.getItem('cq_flags') || '[]');
+        return {selected: parsed.q, answers: parsed.a, length: parsed.q.length,
+            intensities: parsed.a.map(function(a,i) { return !isPosition(a) ? null : (Array.isArray(old) && [0.8,1,1.2].includes(old[i]) ? old[i] : 1); }),
+            current: Number.isInteger(current) && current >= 0 && current < parsed.q.length ? current : 0,
+            mode: localStorage.getItem('cq_mode') === 'formation' ? 'formation' : 'examination',
+            flags: Array.isArray(flags) ? flags.filter(function(id) { return parsed.q.includes(id); }) : []};
+    } catch (_) { return null; }
 }
 
 function clearProgress() {
-    try { ['cq_answers','cq_intensities','cq_mode','cq_selected','cq_current','cq_length','cq_catqs','cq_time'].forEach(function(k) { localStorage.removeItem(k); }); } catch(e) {}
+    try { ['cq_answers','cq_intensities','cq_mode','cq_selected','cq_current','cq_length','cq_catqs','cq_time','cq_flags'].forEach(function(k) { localStorage.removeItem(k); }); } catch(e) {}
 }
 
 function checkResume() {
     var data = loadProgress();
     if (!data || !data.answers || !data.selected) return;
     var answered = data.answers.filter(function(a) { return a !== null; }).length;
-    if (answered < 1) { clearProgress(); return; }
+    if (window._challengeQuestions && (data.selected.length !== window._challengeQuestions.length || data.selected.some(function(q,i){return q !== window._challengeQuestions[i];}))) return;
     var banner = document.createElement('div');
     banner.className = 'resume-banner';
     banner.id = 'resume-banner';
@@ -15089,16 +15136,20 @@ function resumeQuiz() {
     document.getElementById('copy-prompt-btn').style.display = '';
     initScores();
     selectedQuestions = data.selected;
+    window._challengeQuestions = null;
     answers = data.answers;
     intensities = data.intensities;
     quizMode = data.mode || 'formation';
     currentQuestion = data.current;
     quizLength = data.length;
-    categoryQuestions = data.catqs;
+    flaggedQuestions = new Set(data.flags);
+    rebuildCategoryQuestions(selectedQuestions);
     maxPossibleForQuiz = computeMaxPossible(selectedQuestions);
     buildCategoryNav();
     buildQuestionNav();
     renderQuestion();
+    saveProgress();
+    document.getElementById('question-text').focus();
 }
 
 function dismissResume() {
@@ -15135,30 +15186,29 @@ prevQuestion = function() {
 function renderCategoryBreakdown() {
     var html = '<div class="cat-breakdown">';
     CATEGORIES.forEach(function(cat) {
-        var catScores = {};
-        SCHOOLS.forEach(function(s) { catScores[s[0]] = 0; });
-        var catAnswered = 0;
-        cat.questions.forEach(function(qi) {
-            var si = selectedQuestions.indexOf(qi);
-            if (si === -1 || answers[si] === null || answers[si] === -1) return;
-            catAnswered++;
-            var opt = QUESTIONS[qi].options[answers[si]];
-            if (!opt) return;
-            for (var code in opt[1]) {
-                if (catScores[code] !== undefined && opt[1][code] > 0) catScores[code] += opt[1][code];
-            }
+        var raw = {}, ceilings = {}, counts = {}, n = 0;
+        selectedQuestions.forEach(function(qi,i) {
+            if (getCategoryForQuestion(qi).id !== cat.id || !isPosition(answers[i])) return;
+            n++;
+            var q = QUESTIONS[qi], maxima = {};
+            q.options.forEach(function(o) {
+                Object.keys(o[1]).forEach(function(c) { maxima[c] = Math.max(maxima[c] || 0, o[1][c]); });
+            });
+            var w = (CATEGORY_SCORE_WEIGHTS[cat.id] || 1)*questionScoreWeight(qi)*(intensities[i] || 1);
+            Object.keys(maxima).forEach(function(c) {
+                if (maxima[c] <= 0 || !SCHOOL_NAME[c]) return;
+                ceilings[c] = (ceilings[c] || 0) + maxima[c]*w;
+                raw[c] = (raw[c] || 0) + (q.options[answers[i]][1][c] || 0)*w;
+                counts[c] = (counts[c] || 0) + 1;
+            });
         });
-        if (catAnswered === 0) return;
-        var topCode = '', topScore = 0;
-        for (var code in catScores) {
-            if (code !== 'STD' && !isSeparatedBrethren(code) && catScores[code] > topScore) { topScore = catScores[code]; topCode = code; }
-        }
-        var name = SCHOOL_NAME[topCode] || topCode;
-        var maxP = maxPossibleForQuiz[topCode] || 1;
-        html += '<div class="cat-result-card"><div class="cat-result-icon">' + cat.icon + '</div><div class="cat-result-name">' + cat.shortName + ' (' + catAnswered + 'q)</div><div class="cat-result-school">' + name + '</div><div class="cat-result-pct">' + topScore + ' pts</div></div>';
+        var ranked = Object.keys(raw).filter(function(c) { return c !== 'STD' && !isSeparatedBrethren(c) && raw[c] > 0 && counts[c] >= 2; })
+            .map(function(c) { return {code:c, score:normalizedScore(raw[c],ceilings[c],counts[c])}; })
+            .sort(function(a,b) { return b.score-a.score; });
+        var best = ranked[0];
+        html += '<div class="cat-result-card"><div class="cat-result-icon">' + cat.icon + '</div><div class="cat-result-name">' + cat.shortName + ' (' + n + ' answered)</div><div class="cat-result-school">' + (best ? SCHOOL_NAME[best.code] : 'Insufficient evidence') + '</div><div class="cat-result-pct">' + (best ? best.score.toFixed(0) + ' / 100' : '—') + '</div></div>';
     });
-    html += '</div>';
-    return html;
+    return html + '</div>';
 }
 
 // ============================================================
@@ -15184,7 +15234,7 @@ function renderQuestionReview() {
         } else {
             var opt = q.options[ans];
             var reviewText = displayOptionText(opt[0]);
-            ansText = '<span class="review-answer">' + reviewText.substring(0, 100) + (reviewText.length > 100 ? '...' : '') + '</span>';
+            ansText = '<span class="review-answer">' + escapeQuizHtml(reviewText) + '</span>';
             var scores = opt[1];
             var parts = [];
             for (var code in scores) {
@@ -15194,7 +15244,7 @@ function renderQuestionReview() {
             }
             scoreHtml = '<div class="review-scores">' + parts.join('') + '</div>';
         }
-        html += '<div class="review-question"><div class="review-question-text">Q' + (i+1) + '. ' + q.text + '</div>' + ansText + scoreHtml + '</div>';
+        html += '<div class="review-question"><div class="review-question-text">Q' + (i+1) + '. ' + escapeQuizHtml(q.text) + (flaggedQuestions.has(qi) ? ' <span class="v13-flag">Flagged</span>' : '') + '</div>' + ansText + scoreHtml + '</div>';
     }
     return html;
 }
@@ -15242,6 +15292,7 @@ function renderComparisonTab() {
         return tierA !== tierB ? tierA - tierB : b.normalized - a.normalized;
     });
     var html = '<div class="compare-container"><p style="font-size:0.8rem;color:var(--text-dim);margin-bottom:0.5rem;">Select two Catholic schools to compare:</p><div class="compare-select" id="compare-select">';
+    if (!ranked.length) return '<p class="result-section-note">Answer more questions to compare supported schools.</p>';
     ranked.slice(0, 20).forEach(function(s) {
         html += '<button class="compare-school-btn" data-code="' + s.code + '" onclick="toggleCompareSchool(\'' + s.code + '\', this)">' + s.name + '</button>';
     });
@@ -15290,6 +15341,7 @@ function renderReadingList() {
         return { code: s[0], name: s[1], norm: normalizedScore(scores[s[0]]||0, maxPossibleForQuiz[s[0]]||1, matchCounts[s[0]]||0) };
     }).filter(function(s) { return isPrimaryCatholic(s.code) && s.norm > 0 && (matchCounts[s.code]||0) >= MIN_QUESTIONS_THRESHOLD; }).sort(function(a,b) { return b.norm - a.norm; }).slice(0, 3);
 
+    if (!ranked.length) return '<p class="result-section-note">More settled answers are needed for personalized recommendations.</p>';
     var html = '<div class="reading-list">';
     ranked.forEach(function(s) {
         var fig = SCHOOL_FIGURES[s.code] || {};
@@ -15335,7 +15387,7 @@ function generateShareCard() {
     var ranked = getCatholicFamilyResults().map(function(f) {
         return { code:f.code, name:f.name, norm:f.score };
     });
-    var top = ranked[0] || {name:'Catholic theological profile',norm:0};
+    var top = ranked[0] || {name:'Profile incomplete',norm:0};
 
     ctx.textAlign = 'left';
     ctx.fillStyle = '#762f3b';
@@ -15344,10 +15396,10 @@ function generateShareCard() {
 
     ctx.fillStyle = '#24211e';
     ctx.font = '700 62px Cormorant Garamond, Georgia, serif';
-    ctx.fillText(top.name, 76, 175);
+    ctx.fillText(top.name, 76, 175, 928);
     ctx.fillStyle = '#762f3b';
     ctx.font = '700 23px Inter, Arial, sans-serif';
-    ctx.fillText('Match ' + top.norm.toFixed(0) + ' / 100', 78, 215);
+    ctx.fillText(ranked.length ? 'Alignment ' + top.norm.toFixed(0) + ' / 100' : 'Insufficient evidence for a family match', 78, 215);
 
     ctx.strokeStyle = '#ded8cf';
     ctx.beginPath(); ctx.moveTo(76,245); ctx.lineTo(1004,245); ctx.stroke();
@@ -15370,7 +15422,7 @@ function generateShareCard() {
     ctx.beginPath(); ctx.moveTo(76,555); ctx.lineTo(1004,555); ctx.stroke();
     ctx.fillStyle = '#817a71';
     ctx.font = '700 15px Inter, Arial, sans-serif';
-    ctx.fillText('12 DOCTRINE AXES', 76, 598);
+    ctx.fillText('DOCTRINE AXES · ' + AXES.filter(function(a){return axisQuestionCount[a[0]]>0;}).length + ' OF 12 MEASURED', 76, 598);
 
     var y=635;
     AXES.forEach(function(a){
@@ -15394,7 +15446,7 @@ function generateShareCard() {
 
     ctx.fillStyle='#817a71'; ctx.font='500 14px Inter, Arial, sans-serif';
     ctx.textAlign='center';
-    ctx.fillText('School matches compare historical patterns; axes score propositions directly.',540,1290);
+    ctx.fillText('V13 · ' + answers.filter(isPosition).length + '/' + selectedQuestions.length + ' settled answers · Affinity, not a verdict',540,1290);
     return canvas;
 }
 
@@ -15414,8 +15466,8 @@ function shareToClipboard() {
         try {
             navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]).then(function() {
                 var btn = document.getElementById('share-clipboard-btn');
-                if (btn) { btn.textContent = 'COPIED!'; setTimeout(function() { btn.textContent = 'COPY TO CLIPBOARD'; }, 2000); }
-            });
+                if (btn) { btn.textContent = 'Copied'; setTimeout(function() { btn.textContent = 'Copy result'; }, 2000); }
+            }).catch(function() { shareAsImage(); });
         } catch(e) { shareAsImage(); }
     });
 }
@@ -15424,31 +15476,36 @@ function shareToClipboard() {
 // FEATURE 10: Challenge a Friend
 // ============================================================
 function generateChallengeLink() {
-    var data = { q: selectedQuestions, a: answers, l: quizLength };
-    var encoded = btoa(JSON.stringify(data));
-    return window.location.href.split('#')[0].split('?')[0] + '?challenge=' + encoded;
+    var data = {v:13,q:selectedQuestions,a:answers};
+    var encoded = btoa(JSON.stringify(data)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+    return window.location.href.split('#')[0].split('?')[0] + '#challenge=' + encoded;
 }
 
 function checkForChallenge() {
-    var params = new URLSearchParams(window.location.search);
-    var challenge = params.get('challenge');
-    if (!challenge) return null;
-    try { return JSON.parse(atob(challenge)); } catch(e) { return null; }
+    var hash = new URLSearchParams(window.location.hash.slice(1));
+    var query = new URLSearchParams(window.location.search);
+    var value = hash.get('challenge') || query.get('challenge');
+    if (!value || value.length > 12000) return null;
+    try {
+        var decoded = JSON.parse(atob(value.replace(/ /g,'+').replace(/-/g,'+').replace(/_/g,'/')));
+        return validateResponseSet(decoded);
+    } catch (_) { return null; }
 }
 
 function renderChallengeComparison(theirData) {
-    var html = '<div class="challenge-section"><h4 style="font-family:Cormorant Garamond,serif;color:var(--verd);margin-bottom:0.5rem;">Challenge Comparison</h4>';
-    var agree = 0, total = 0;
-    for (var i = 0; i < selectedQuestions.length; i++) {
-        if (answers[i] !== null && answers[i] !== -1 && theirData.a[i] !== null && theirData.a[i] !== -1) {
-            total++;
-            if (answers[i] === theirData.a[i]) agree++;
-        }
-    }
-    var pct = total > 0 ? Math.round(agree / total * 100) : 0;
-    html += '<div class="compare-stat"><div class="compare-stat-num">' + pct + '%</div><div class="compare-stat-label">Agreement on ' + total + ' shared questions</div></div>';
-    html += '</div>';
-    return html;
+    var parsed = validateResponseSet(theirData);
+    if (!parsed) return '';
+    var other = new Map(parsed.q.map(function(q,i) { return [q,parsed.a[i]]; }));
+    var agree=0,total=0;
+    selectedQuestions.forEach(function(q,i) {
+        if (!isPosition(answers[i]) || !isPosition(other.get(q))) return;
+        total++;
+        if (answers[i] === other.get(q)) agree++;
+    });
+    return '<div class="challenge-section"><h4>Challenge comparison</h4><div class="compare-stat"><div class="compare-stat-num">' +
+        (total ? Math.round(agree/total*100) + '%' : '—') + '</div><div class="compare-stat-label">' +
+        (total ? 'Agreement on ' + total + ' shared settled answers' : 'No shared settled answers yet') +
+        '</div></div></div>';
 }
 
 // ============================================================
@@ -15467,6 +15524,7 @@ function renderTimeline() {
         return { name: fig.figure || s.name, year: year, school: s.name, era: era, norm: s.norm };
     }).sort(function(a,b) { return a.year - b.year; });
 
+    if (!figures.length) return '<p class="result-section-note">No sufficiently supported school for a timeline yet.</p>';
     var minY = Math.min.apply(null, figures.map(function(f) { return f.year; })) - 50;
     var maxY = Math.max.apply(null, figures.map(function(f) { return f.year; })) + 50;
     var range = maxY - minY;
@@ -15608,6 +15666,96 @@ function getMostDecisiveQuestions(preferredCode) {
 }
 
 
+// V13 — question review, evidence coverage, and safe local/challenge state.
+function escapeQuizHtml(value) {
+    return String(value).replace(/[&<>"']/g,function(c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; });
+}
+function isPosition(answer) { return Number.isInteger(answer) && answer >= 0; }
+function validateResponseSet(data) {
+    if (!data || !Array.isArray(data.q) || !Array.isArray(data.a) ||
+        !data.q.length || data.q.length > QUESTIONS.length || data.a.length !== data.q.length ||
+        new Set(data.q).size !== data.q.length) return null;
+    if (!data.q.every(function(q,i) {
+        var answer = data.a[i];
+        return Number.isInteger(q) && q >= 0 && q < QUESTIONS.length &&
+            (answer === null || answer === -1 || (isPosition(answer) && answer < QUESTIONS[q].options.length));
+    })) return null;
+    return {q:data.q.slice(),a:data.a.slice()};
+}
+function rebuildCategoryQuestions(list) {
+    categoryQuestions = {};
+    CATEGORIES.forEach(function(cat) {
+        categoryQuestions[cat.id] = list.filter(function(qi) { return getCategoryForQuestion(qi).id === cat.id; });
+    });
+}
+function navigateTo(index) {
+    if (!Number.isInteger(index) || index < 0 || index >= selectedQuestions.length) return;
+    currentQuestion = index;
+    renderQuestion(); saveProgress();
+    window.scrollTo(0,0);
+    document.getElementById('question-text').focus({preventScroll:true});
+}
+function jumpToNextUnanswered() {
+    for (var i=1;i<=selectedQuestions.length;i++) {
+        var pos=(currentQuestion+i)%selectedQuestions.length;
+        if (answers[pos] === null) { navigateTo(pos); return; }
+    }
+}
+function toggleFlag() {
+    var id=selectedQuestions[currentQuestion];
+    if (flaggedQuestions.has(id)) flaggedQuestions.delete(id); else flaggedQuestions.add(id);
+    updateQuestionNav(); saveProgress();
+}
+function updateV13Progress() {
+    var settled=answers.filter(isPosition).length, unsure=answers.filter(function(a){return a===-1;}).length;
+    var total=selectedQuestions.length, processed=settled+unsure;
+    document.getElementById('answered-count').textContent = settled+' settled · '+unsure+' unsure';
+    document.getElementById('progress-meter').setAttribute('aria-valuenow', String(total ? Math.round(100*processed/total) : 0));
+    document.getElementById('navigator-summary').textContent = processed+'/'+total+' · '+flaggedQuestions.size+' flagged';
+    document.getElementById('next-unanswered-btn').disabled = processed === total;
+    document.getElementById('quiz-mode-indicator').textContent = quizMode === 'formation' ? 'Formation mode' : 'Examination mode';
+    var flag=document.getElementById('flag-btn'), active=flaggedQuestions.has(selectedQuestions[currentQuestion]);
+    flag.setAttribute('aria-pressed',String(active));
+    flag.textContent=active?'★ Flagged':'☆ Flag for review';
+}
+function finishQuiz() {
+    var skipped=answers.filter(function(a){return a===null;}).length;
+    if (skipped && !confirm(skipped+' unanswered question'+(skipped===1?'':'s')+'. View a partial profile anyway?')) return;
+    showResults();
+}
+function renderCoverage() {
+    var settled=answers.filter(isPosition).length, unsure=answers.filter(function(a){return a===-1;}).length;
+    var skipped=answers.length-settled-unsure;
+    var measured=AXES.filter(function(a){return axisQuestionCount[a[0]]>0;}).length;
+    document.getElementById('coverage-content').innerHTML =
+        '<div><span>Settled answers</span><strong>'+settled+' / '+answers.length+'</strong></div>'+
+        '<div><span>Unsure / skipped</span><strong>'+unsure+' / '+skipped+'</strong></div>'+
+        '<div><span>Axes measured</span><strong>'+measured+' / 12</strong></div>'+
+        '<p>Alignment scores are comparative estimates from your selected questions, not a statistical probability or a judgment of Catholic orthodoxy.</p>';
+}
+function returnToAnswers() {
+    document.getElementById('results-screen').style.display='none';
+    document.getElementById('quiz-screen').classList.remove('hidden');
+    var target=answers.findIndex(function(a){return a===null;});
+    if(target<0) target=selectedQuestions.findIndex(function(q){return flaggedQuestions.has(q);});
+    navigateTo(target < 0 ? 0 : target);
+}
+function generateChallenge() {
+    var el=document.getElementById('challenge-link-container');
+    var link=generateChallengeLink();
+    el.innerHTML='';
+    var note=document.createElement('p');
+    note.textContent='This link contains your selected answers. Share it only with someone you want to compare with; no server is needed.';
+    var input=document.createElement('input');
+    input.type='text'; input.readOnly=true; input.value=link; input.setAttribute('aria-label','Challenge link');
+    var button=document.createElement('button'); button.type='button'; button.className='share-btn'; button.textContent='Copy link';
+    button.onclick=async function() {
+        try { await navigator.clipboard.writeText(link); button.textContent='Copied'; }
+        catch (_) { input.focus(); input.select(); button.textContent='Select and copy manually'; }
+    };
+    el.append(note,input,button); input.focus(); input.select();
+}
+
 // FEATURE 3 + 10: Check resume and challenge on load
 var _origDCL = null;
 
@@ -15622,6 +15770,10 @@ document.addEventListener('DOMContentLoaded', function() {
         window._challengeData = challengeData;
         // Use their question selection
         window._challengeQuestions = challengeData.q;
+        var notice = document.getElementById('challenge-notice');
+        notice.textContent = 'Challenge loaded: ' + challengeData.q.length + ' shared questions. Your answers stay separate until you compare profiles.';
+        notice.classList.remove('hidden');
+        document.getElementById('begin-btn').textContent = 'Begin shared assessment';
     }
     
     // Check for resume
