@@ -1,8 +1,8 @@
-# The Definitive Catholic Theology Quiz — v12
+# The Definitive Catholic Theology Quiz — v13
 
 **[▶️ Take the Quiz](https://jcalepos146.github.io/Definitive-Catholic-Theology-Quiz/)**
 
-A Catholic theological assessment that compares your answers with historical theological schools and plots a separate 12-axis doctrine profile. Every result is now represented by a real historical figure with a portrait.
+A Catholic theological assessment that compares your answers with historical theological schools and plots a separate 12-axis doctrine profile. Every detailed result has a representative historical figure; portraits with recorded attribution are displayed where available.
 
 - **105 active questions** in plain, university-level language
 - **103 detailed results** and **9 Catholic families**, each with its own representative figure and portrait
@@ -14,12 +14,13 @@ A Catholic theological assessment that compares your answers with historical the
 | File | Purpose |
 |---|---|
 | `index.html` | The quiz. Open it in any modern browser; no build step or server needed. |
-| `portraits.js` | All 104 portraits (embedded JPEGs) and their image credits. Keep it next to `index.html`. Without it the quiz still works and shows the older drawn portraits. |
+| `portraits.js` | The original portrait archive (embedded JPEGs) and image credits. V13 hides entries whose licence or source was not recorded. Keep it next to `index.html`. Without it the quiz still works and shows the older drawn portraits. |
 | `GOURGEOUS LOGO.png` | Header logo, loaded by `index.html` from the same folder. |
 | `PORTRAIT_CREDITS.md` | Author, licence and source for every portrait. |
-| `CHANGELOG_v9.md` … `CHANGELOG_v12.md` | Release notes. |
-| `tools/portrait_fetcher.html` | Maintenance tool: finds freely licensed portraits on Wikimedia Commons and saves them as `CODE.jpg` plus `credits.json`. |
-| `legacy/catholic_quiz_legacy_134q.html` | An early 134-question HTML build, kept for reference. It was previously misnamed `catholic_quiz_IMPROVED.py`; it is not Python and is not maintained. |
+| `CHANGELOG_v9.md` … `CHANGELOG_v13.md` | Release notes. |
+| `catholic_quiz_legacy_134q.html`, `catholic_quiz_IMPROVED.py` | The early 134-question HTML build, kept for reference; the latter is HTML despite its extension. |
+| `tests/v13.test.cjs` | Dependency-free Node regression tests of the question bank, sampling, scoring, progress and challenges. |
+| `tests/browser-smoke.cjs` | Playwright browser smoke test, including keyboard navigation and responsive results. |
 | `LICENSE` | MIT licence for the code. Portraits keep their own licences (see below). |
 
 ## Quiz depths
@@ -31,7 +32,7 @@ A Catholic theological assessment that compares your answers with historical the
 | Advanced | 75 | Finer distinctions and broader evidence |
 | Complete | 105 | Every active question |
 
-Shorter modes are not purely random: one direct anchor question for every doctrine axis is guaranteed before the remaining slots are spread across categories.
+Shorter modes reserve one direct anchor question for each doctrine axis, then guarantee at least two active questions per category. Remaining slots use a randomized category pool and weighted target allocation; focused categories receive a larger share. The complete mode includes every active question exactly once.
 
 ## Question bank
 
@@ -76,18 +77,21 @@ Each axis uses hand-selected direct questions with explicit per-option coordinat
 
 - Core dogmatic questions weigh modestly more; preference, spirituality and current-affairs questions weigh less.
 - Conviction: Tentative 0.80×, Considered 1.00×, Strong 1.20×.
-- A detailed school needs at least 4 evidence-bearing questions to enter the primary ranking. Families aggregate related schools, so a one-question micro-school cannot become the headline.
+- A detailed school needs at least 4 evidence-bearing questions to enter the primary ranking. A family must have at least 4 distinct tested questions and 2 supportive answers to qualify for the headline. Skipped and unsure responses do not contribute to the scoring denominator. Alignment is a heuristic, not a probability or a measure of orthodoxy. A second family within 3 points is presented as a close result.
 
 **Answer de-priming:** answers show propositions, not identity labels such as “Thomist” or “Traditionalist.” Scoring associations stay internal; representative theologians appear in the learning panels.
 
 ## Results screen
 
-- Headline Catholic family with its representative figure's portrait, name, dates and image credit
+- Headline Catholic family, or an explicit insufficient-evidence result; figure and credits when available
+- Evidence dashboard: settled, unsure, skipped answers and measured doctrine axes; unmeasured axes are identified separately
 - Closest detailed school with its figure
 - Catholic families, 12 doctrine axes, and detailed rankings with small portraits beside each school
 - Detailed analysis: ecclesial analogues, approach map, categories, answer review, school comparison, reading list, timeline, neighbour map
 - Portrait credits for every image shown
-- Portrait-format share card (1080×1350) with the headline figure
+- Portrait-format share card (1080×1350), with a headline image when its recorded licence is public domain or CC0
+- Challenge links use a URL fragment and compare settled answers by stable question ID; legacy query links still load. The link contains the selected answers, so share it only intentionally.
+- Keyboard-accessible question navigator, flags, next-unanswered button, local resume, and return-to-answers action
 
 ## Catholic families
 
@@ -282,11 +286,16 @@ Every result has a distinct figure.
 | v9 | 130 | 103 | Content rationalization, 18 new questions, anti-priming answer display |
 | v10 | 130 | 103 | Modern scholastic UI, 12 doctrine axes, scoring overhaul |
 | v11 | 105 | 103 | One distinct figure per result, plain-language rewrite, 25 questions retired, 21 scoring fixes |
-| v12 | 105 | 103 | Real portraits for every result, family and share card; portrait credits |
+| v12 | 105 | 103 | Real portraits, family and share card; portrait credits |
+| v13 | 105 | 103 | Evidence-aware headline and axes, balanced sampling, question navigator, reliable challenges and local progress, accessibility and UI refinements |
 
 ## Usage
 
 Open `index.html` in any modern browser, with `portraits.js` in the same folder. Works offline except for web fonts.
+
+Run the dependency-free regression suite with `node --test tests/v13.test.cjs` (Node 20+). The optional browser test requires Playwright Core and a Chrome/Chromium executable; CI runs it with Chrome.
+
+V13 preserves all 140 bank entries, question IDs, option order, school IDs, category mappings, axis coordinates and theological descriptions. It updates evidence interpretation and presentation rather than introducing new theological claims.
 
 ## Licence
 

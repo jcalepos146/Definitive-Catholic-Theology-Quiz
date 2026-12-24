@@ -1,0 +1,22 @@
+name: Quiz V13 checks
+on:
+  pull_request:
+    paths:
+      - index.html
+      - portraits.js
+      - tests/**
+      - .github/workflows/quiz-checks.yml
+permissions:
+  contents: read
+jobs:
+  regression-and-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/v13.test.cjs
+      - run: npm install --no-save --ignore-scripts playwright-core@1.51.1
+      - run: node tests/browser-smoke.cjs
