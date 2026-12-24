@@ -26,7 +26,11 @@ async function main() {
     return page;
   }
   async function fits(page){
-    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1),'horizontal overflow');
+    const metrics = await page.evaluate(()=>{
+      const width=window.innerWidth;
+      return {width,scrollWidth:document.documentElement.scrollWidth,offenders:[...document.querySelectorAll('body *')].filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&(r.right>width+2||r.left<-2)&&!e.closest('.timeline-container,.category-nav')}).slice(0,20).map(e=>[e.tagName,e.id,typeof e.className==='string'?e.className:'svg',Math.round(e.getBoundingClientRect().right)])};
+    });
+    assert.ok(metrics.scrollWidth<=metrics.width+1,'horizontal overflow '+JSON.stringify(metrics));
   }
   try {
     const page=await makePage(1440,960);
